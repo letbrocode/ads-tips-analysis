@@ -1,6 +1,6 @@
 # 🍽️ Restaurant Tips Analysis
 
-A comprehensive Applied Data Science miniproject covering all 8 core syllabus topics using the **Seaborn `tips` dataset**.
+A data science miniproject using the **Seaborn `tips` dataset**, covering the core topics of CSL8023 Applied Data Science.
 
 ---
 
@@ -8,8 +8,10 @@ A comprehensive Applied Data Science miniproject covering all 8 core syllabus to
 
 ```
 ads/
-├── restaurant_tips_analysis.ipynb   ← Main notebook (all 8 topics)
+├── restaurant_tips_analysis.ipynb   ← Main notebook (all topics)
+├── generate_notebook.py             ← Script that builds the notebook
 ├── requirements.txt                 ← Python dependencies
+├── report.md                        ← Project report
 └── README.md                        ← This file
 ```
 
@@ -17,22 +19,21 @@ ads/
 
 ## 📋 Topics Covered
 
-| # | Topic | Techniques Used |
-|---|-------|----------------|
-| 1 | **Descriptive Statistics** | Mean, median, std, skewness, kurtosis, frequency distributions |
-| 2 | **Data Cleaning** | Missing value imputation, duplicate removal, format standardization, z-score scaling |
-| 3 | **Inferential Statistics** | T-test, One-way ANOVA, Chi-square test, Pearson correlation |
-| 4 | **Data Visualization** | Pairplot, barplot, boxplot, heatmap, violinplot, scatterplot |
-| 5 | **SMOTE** | Synthetic oversampling, Logistic Regression, before/after comparison |
-| 6 | **Outlier Detection** | IQR method, Z-score method, Winsorization (capping) |
-| 7 | **Time Series Forecasting** | Seasonal decomposition, ADF test, ARIMA(2,1,2) |
-| 8 | **Data Science Lifecycle** | End-to-end narrative from problem definition to deployment |
+| # | Topic | What's Done |
+|---|-------|-------------|
+| 1 | **Descriptive Statistics** | count, mean, median, std — numeric & categorical |
+| 2 | **Data Cleaning** | Missing value imputation, duplicate removal, format standardization |
+| 3 | **Inferential Statistics** | T-test (gender vs tip), ANOVA (day vs tip), Chi-square (smoker vs time) |
+| 4 | **Data Visualization** | Barplot, boxplot, heatmap, scatterplot |
+| 5 | **SMOTE** | Binary classification (high/low tip), class balancing, Logistic Regression |
+| 6 | **Outlier Detection** | IQR method, Z-score method, Winsorization |
+| 7 | **Data Science Lifecycle** | Problem → Data → EDA → Model → Evaluation narrative |
 
 ---
 
 ## 📦 Dataset
 
-The **Seaborn `tips` dataset** is loaded directly via the library — no manual download required.
+Loaded directly via Seaborn — no manual download needed.
 
 ```python
 import seaborn as sns
@@ -49,58 +50,42 @@ df = sns.load_dataset('tips')
 | `time` | category | Lunch / Dinner |
 | `size` | int | Party size |
 
-> **244 rows × 7 columns** (+ derived features `tip_pct`, `high_tip`)
+> **244 rows × 7 columns**
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Install dependencies
-
 ```bash
+# 1. Activate virtual environment
+source .venv/scripts/activate    # Windows/Git Bash
+# or
+.venv\Scripts\activate           # Windows CMD
+
+# 2. Install dependencies
 pip install -r requirements.txt
-```
 
-### 2. Launch the notebook
-
-```bash
+# 3. Launch notebook
 jupyter notebook restaurant_tips_analysis.ipynb
 ```
 
-Or open it directly in **VS Code** with the Jupyter extension.
-
-### 3. Run all cells
-
-`Kernel → Restart & Run All`
+Then: **Kernel → Restart & Run All**
 
 ---
 
 ## 🛠️ Dependencies
 
 ```
-pandas        ≥ 1.5.0
-numpy         ≥ 1.23.0
-seaborn       ≥ 0.12.0
-matplotlib    ≥ 3.6.0
-scipy         ≥ 1.9.0
-scikit-learn  ≥ 1.1.0
-imbalanced-learn ≥ 0.10.0
-statsmodels   ≥ 0.14.0
+pandas, numpy, seaborn, matplotlib
+scipy, scikit-learn, imbalanced-learn, jupyter
 ```
 
 ---
 
-## 🔑 Key Findings
+## 🔑 Key Results
 
-- **Total bill and tip** have a strong positive correlation (r ≈ 0.68)
-- **Gender does not significantly affect** tip amount (t-test, p > 0.05)
-- **Day of the week significantly affects** tips (ANOVA, p < 0.05) — weekends are higher
-- **SMOTE** improved minority class recall in the high-tip classifier
-- **ARIMA(2,1,2)** successfully captured weekly seasonality in the simulated tip time series
-
----
-
-## 📝 Notes
-
-- Missing values are **artificially injected** (~5%) with a fixed random seed for reproducibility, then imputed — demonstrating a real-world cleaning workflow.
-- The time series in Topic 7 is **synthetically simulated** (the `tips` dataset has no timestamps). Dates are assigned to daily averages with realistic day-of-week patterns.
+- Mean tip: **$3.00** | Median: **$2.90**
+- Gender has **no significant effect** on tip amount (t-test, p > 0.05)
+- Day of week **significantly affects** tips (ANOVA, p < 0.05)
+- SMOTE balanced the training set and improved minority class recall
+- IQR detected outliers in both `total_bill` and `tip`; treated via Winsorization
